@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+  .range-slider-primary {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: white;
+    border: 1px solid #a1a1a1;
+    border-radius: 10px;
+    height: 10px;
+
+    @variant dark {
+      background-color: #404040;
+      border: 1px solid #525252;
+    }
+  }
+
+  .range-slider-primary::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 25px;
+    width: 25px;
+    border-radius: 100%;
+    background-color: #ffffff;
+    border: 1px solid #a1a1a1;
+    cursor: pointer;
+    box-shadow: 0px 1px 21px -1px rgba(0, 0, 0, 0.23);
+    -webkit-box-shadow: 0px 1px 21px -1px rgba(0, 0, 0, 0.23);
+    -moz-box-shadow: 0px 1px 21px -1px rgba(0, 0, 0, 0.23);
+  }
+  html.dark .range-slider-primary::-webkit-slider-thumb {
+    background-color: #5a5a5a;
+    border: 1px solid #525252;
+  }
+}
